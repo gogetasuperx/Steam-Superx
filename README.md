@@ -61,11 +61,6 @@ Selectors target the current Steam markup (2026 "v7" store). If Valve redesigns 
 section, a toggle may stop matching — it fails safe (nothing breaks). Update the
 selector lists in `content.js` (`HIDE_MAP`) and the icon path in `icons.html` as needed.
 
-## Contributing
-
-PRs welcome — especially new hide targets and selector fixes. Keep new options
-default‑off and add them to `DEFAULTS`, `HIDE_MAP`, `LABELS` and `GROUPS`.
-
 ## License
 
 MIT
