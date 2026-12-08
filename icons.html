@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Steam Superx icons</title>
+<body style="font:14px system-ui;background:#1b2838;color:#c6d4df;padding:20px">
+<h1>Steam Superx — icon generator</h1>
+<p>Save each PNG into the extension's <code>icons/</code> folder, then reload the extension.</p>
+<div id="btns"></div><div id="prev" style="display:flex;gap:16px;align-items:end;margin-top:20px"></div>
+<script>
+const PATH="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z";
+function draw(N){
+  const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+  x.fillStyle='#171a21';
+  if(x.roundRect){x.beginPath();x.roundRect(0,0,N,N,N*0.2);x.fill();}else x.fillRect(0,0,N,N);
+  const s=N*0.72/24,o=N*0.08;
+  x.save();x.translate(o,o);x.scale(s,s);x.fillStyle='#fff';x.fill(new Path2D(PATH));x.restore();
+  const r=N*0.26,cx=N*0.74,cy=N*0.74;
+  x.fillStyle='#a4d007';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  x.strokeStyle='#171a21';x.lineWidth=N*0.04;x.stroke();
+  x.fillStyle='#171a21';const t=N*0.07,L=r*1.1;
+  x.fillRect(cx-L/2,cy-t/2,L,t);x.fillRect(cx-t/2,cy-L/2,t,L);
+  return c;
+}
+for(const N of [16,32,48,128]){
+  const c=draw(N);
+  const a=document.createElement('a');a.download=N+'.png';a.href=c.toDataURL('image/png');
+  a.textContent='Download '+N+'.png';
+  a.style.cssText='display:inline-block;margin:4px;padding:8px 12px;background:#66c0f4;color:#1b2838;border-radius:4px;text-decoration:none';
+  btns.append(a);
+  const img=new Image();img.src=c.toDataURL();prev.append(img);
+}
+</script>
