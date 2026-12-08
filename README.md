@@ -35,11 +35,9 @@ Changes apply instantly to open tabs.
 ## Install (unpacked)
 
 1. Clone / download this repository.
-2. **Generate the icons:** open `icons.html` in Chrome and click the four download
-   buttons, saving the PNGs into an `icons/` folder (16/32/48/128).
-3. Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked**
+2. Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked**
    and select the folder.
-4. Pin the icon; click it to open the toggle panel.
+3. Pin the icon; click it to open the toggle panel.
 
 ## How it works
 
